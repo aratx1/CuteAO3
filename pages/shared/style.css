@@ -1,0 +1,8 @@
+/**
+ * CuteAO3 — shared styles.
+ *
+ * Applies to every AO3 page, so scope under `.cuteao3` rather than a page
+ * attribute. Site chrome only: header, nav, footer, flash, pagination.
+ *
+ * Use only variables from styles/tokens.css — no raw hex values here.
+ */

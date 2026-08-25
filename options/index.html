@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>CuteAO3</title>
+    <link rel="stylesheet" href="../styles/tokens.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!--
+        Settings UI.
+
+        Reuses scripts/config.js (DEFAULTS) and scripts/storage.js (load/set)
+        so the options page and the content scripts can never disagree about
+        what a setting is called or what its default is.
+
+        Text is filled in from _locales via data-i18n — see options/script.js.
+        Add controls with data-setting="<key>"; script.js wires them up
+        generically, so no per-control code is needed.
+    -->
+    <main>
+        <h1 data-i18n="options_title"></h1>
+        <!-- Controls go here. Nothing yet — scaffolding only. -->
+    </main>
+
+    <script src="../scripts/config.js"></script>
+    <script src="../scripts/storage.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

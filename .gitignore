@@ -1,0 +1,19 @@
+# Build output
+dist/
+*.zip
+*.crx
+*.pem
+
+# Dependencies (there is no build step; this is a guard, not a workflow)
+node_modules/
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Local scratch
+*.log
+scratch/

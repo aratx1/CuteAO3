@@ -1,0 +1,74 @@
+{
+    "name": "CuteAO3",
+    "description": "__MSG_ext_description__",
+    "version": "0.1.0",
+    "manifest_version": 3,
+    "default_locale": "en",
+    "homepage_url": "https://github.com/arantx1/CuteAO3",
+
+    "permissions": [
+        "storage",
+        "scripting",
+        "contextMenus",
+        "unlimitedStorage"
+    ],
+
+    "host_permissions": [
+        "*://archiveofourown.org/*",
+        "*://*.archiveofourown.org/*"
+    ],
+
+    "background": {
+        "service_worker": "scripts/background.js"
+    },
+
+    "options_ui": {
+        "page": "options/index.html",
+        "open_in_tab": true
+    },
+
+    "action": {
+        "default_title": "__MSG_action_title__"
+    },
+
+    "web_accessible_resources": [
+        {
+            "resources": [
+                "pages/*",
+                "styles/*",
+                "components/*",
+                "images/*",
+                "fonts/*",
+                "libraries/*",
+                "_locales/*"
+            ],
+            "matches": [
+                "*://archiveofourown.org/*",
+                "*://*.archiveofourown.org/*"
+            ]
+        }
+    ],
+
+    "content_scripts": [
+        {
+            "matches": [
+                "*://archiveofourown.org/*",
+                "*://*.archiveofourown.org/*"
+            ],
+            "js": [
+                "scripts/config.js",
+                "scripts/storage.js",
+                "scripts/helpers.js",
+                "scripts/router.js",
+                "scripts/ao3.js",
+                "scripts/injection.js"
+            ],
+            "css": [
+                "styles/tokens.css",
+                "styles/base.css"
+            ],
+            "run_at": "document_start",
+            "all_frames": false
+        }
+    ]
+}

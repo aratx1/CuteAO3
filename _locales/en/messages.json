@@ -1,0 +1,28 @@
+{
+    "ext_description": {
+        "message": "A softer, tidier Archive of Our Own.",
+        "description": "Extension description shown in the browser's extension list."
+    },
+    "action_title": {
+        "message": "CuteAO3 settings",
+        "description": "Tooltip on the toolbar button and label of its context menu item."
+    },
+    "options_title": {
+        "message": "CuteAO3 settings"
+    },
+    "options_enabled": {
+        "message": "Enable CuteAO3"
+    },
+    "options_theme": {
+        "message": "Theme"
+    },
+    "options_theme_auto": {
+        "message": "Match system"
+    },
+    "options_theme_light": {
+        "message": "Light"
+    },
+    "options_theme_dark": {
+        "message": "Dark"
+    }
+}

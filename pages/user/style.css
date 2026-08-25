@@ -1,0 +1,10 @@
+/**
+ * CuteAO3 — "user" page styles.
+ *
+ * Injected at runtime by scripts/injection.js, so it lands AFTER AO3's own
+ * stylesheet and wins ties. Scope everything under the page attribute:
+ *
+ *   :root[data-cuteao3-page="user"] .some-ao3-class { ... }
+ *
+ * Use only variables from styles/tokens.css — no raw hex values here.
+ */

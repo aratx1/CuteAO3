@@ -1,0 +1,42 @@
+/**
+ * CuteAO3 — base layer.
+ *
+ * Loaded on EVERY AO3 page, including routes we do not specialise. Keep it to
+ * global concerns only: the kill switch, the boot state, motion preferences.
+ * Anything page-shaped belongs in pages/<name>/style.css.
+ *
+ * Specificity note: AO3 ships a large stylesheet plus optional user Site Skins.
+ * Scope rules under `.cuteao3` (set on <html>) so we win without !important.
+ * Reach for !important only against AO3 inline styles, and comment why.
+ */
+
+/* Kill switch: when disabled, the extension must leave AO3 completely alone. */
+:root.cuteao3-off {
+    /* Nothing. This selector exists so page styles can opt out via
+       :root:not(.cuteao3-off) and stay inert when the user turns us off. */
+}
+
+/**
+ * Anti-flash. Set at document_start and removed once page modules have run.
+ * Only use this to suppress things we are about to restyle — never hide the
+ * whole page, or a failure mid-boot would leave the user with a blank screen.
+ */
+:root[data-cuteao3-booting="true"] {
+    /* intentionally empty for now */
+}
+
+/* AO3 readers include people who get motion sick. Honour the OS setting. */
+@media (prefers-reduced-motion: reduce) {
+    :root.cuteao3 *,
+    :root.cuteao3 *::before,
+    :root.cuteao3 *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* Never restyle the inside of a work. #workskin is the author's own CSS and
+   .userstuff is their formatting; overriding either changes how someone's
+   fanwork reads. Typography of the surrounding page is fair game — the work
+   body is not. */

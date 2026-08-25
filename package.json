@@ -1,0 +1,10 @@
+{
+    "name": "cuteao3",
+    "version": "0.1.0",
+    "description": "A softer, tidier Archive of Our Own.",
+    "private": true,
+    "scripts": {
+        "pack": "echo \"No build step. Zip the folder, minus .gitignore'd paths.\" && exit 1"
+    },
+    "license": "MIT"
+}

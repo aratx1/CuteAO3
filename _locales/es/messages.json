@@ -1,0 +1,26 @@
+{
+    "ext_description": {
+        "message": "Un Archive of Our Own más suave y ordenado."
+    },
+    "action_title": {
+        "message": "Ajustes de CuteAO3"
+    },
+    "options_title": {
+        "message": "Ajustes de CuteAO3"
+    },
+    "options_enabled": {
+        "message": "Activar CuteAO3"
+    },
+    "options_theme": {
+        "message": "Tema"
+    },
+    "options_theme_auto": {
+        "message": "Como el sistema"
+    },
+    "options_theme_light": {
+        "message": "Claro"
+    },
+    "options_theme_dark": {
+        "message": "Oscuro"
+    }
+}

@@ -1,0 +1,79 @@
+/**
+ * CuteAO3 — design tokens.
+ *
+ * The ONLY file that defines raw colours, spacing or type sizes. Every other
+ * stylesheet consumes these variables. Changing the look of the extension
+ * should mean editing this file, not hunting hex codes across pages/.
+ *
+ * Theming contract: injection.js stamps <html data-cuteao3-theme="light|dark|auto">
+ * and data-cuteao3-accent. Define the full light palette on :root, then
+ * redefine only what changes for dark, under BOTH the media query (for
+ * theme="auto") and the explicit attribute (so the toggle wins either way).
+ */
+
+:root {
+    /* Palette — placeholders. Replace when the visual direction is decided. */
+    --c-bg: #ffffff;
+    --c-surface: #faf7f8;
+    --c-border: #e6dde0;
+    --c-text: #1f1a1c;
+    --c-text-muted: #6b5f64;
+    --c-accent: #d46a92;
+    --c-accent-contrast: #ffffff;
+    --c-link: #b5487a;
+
+    /* Spacing scale */
+    --sp-1: 4px;
+    --sp-2: 8px;
+    --sp-3: 12px;
+    --sp-4: 16px;
+    --sp-5: 24px;
+    --sp-6: 32px;
+
+    /* Shape */
+    --radius-sm: 6px;
+    --radius-md: 12px;
+    --radius-lg: 20px;
+    --shadow-sm: 0 1px 2px rgb(0 0 0 / 6%);
+    --shadow-md: 0 4px 16px rgb(0 0 0 / 8%);
+
+    /* Type — AO3's reading view is the point of the site; keep it legible. */
+    --font-ui: system-ui, -apple-system, "Segoe UI", sans-serif;
+    --font-reading: Georgia, "Times New Roman", serif;
+    --fs-sm: 0.875rem;
+    --fs-base: 1rem;
+    --fs-lg: 1.25rem;
+    --fs-xl: 1.625rem;
+    --lh-reading: 1.7;
+
+    /* Motion — respected only when the user allows it (see base.css). */
+    --dur-fast: 120ms;
+    --dur-base: 220ms;
+    --ease: cubic-bezier(0.2, 0, 0.2, 1);
+}
+
+/* Dark palette: applies when the user chose "auto" and their OS is dark. */
+@media (prefers-color-scheme: dark) {
+    :root[data-cuteao3-theme="auto"] {
+        --c-bg: #171315;
+        --c-surface: #211b20;
+        --c-border: #3a3038;
+        --c-text: #f2eaee;
+        --c-text-muted: #b3a3ac;
+        --c-accent: #e58ab0;
+        --c-accent-contrast: #241017;
+        --c-link: #f0a6c4;
+    }
+}
+
+/* Dark palette: applies when the user chose dark explicitly. */
+:root[data-cuteao3-theme="dark"] {
+    --c-bg: #171315;
+    --c-surface: #211b20;
+    --c-border: #3a3038;
+    --c-text: #f2eaee;
+    --c-text-muted: #b3a3ac;
+    --c-accent: #e58ab0;
+    --c-accent-contrast: #241017;
+    --c-link: #f0a6c4;
+}
